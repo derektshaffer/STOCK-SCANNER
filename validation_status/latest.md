@@ -1,6 +1,6 @@
 # Forward Validation Status
 
-Generated: 2026-12-01T17:20:10.128307+00:00
+Generated: 2026-12-01T17:34:21.045467+00:00
 
 ## Scanner ML — independent live confirmation
 - **Samples:** 38/100 — 62 remaining
