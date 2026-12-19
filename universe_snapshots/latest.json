@@ -1,5 +1,5 @@
 {
-  "broad_common_stock_count": 6053,
+  "broad_common_stock_count": 6054,
   "broad_common_stock_symbols": [
     "A",
     "AA",
@@ -2023,6 +2023,7 @@
     "FFBC",
     "FFIN",
     "FFIV",
+    "FFM",
     "FFR",
     "FFTT",
     "FG",
@@ -6055,10 +6056,10 @@
     "ZYMX",
     "ZYN"
   ],
-  "broad_symbol_sha256": "075a1349b4fa4697e8633b602877f31fa59d090a5ec5fe67cd805c068da9b294",
-  "captured_date_et": "2026-12-18",
+  "broad_symbol_sha256": "8ebe87bf3a6367c5b1f6c922a158a8809bbac52424c38335492d03d4da575df0",
+  "captured_date_et": "2026-12-19",
   "error": "HTTP Error 401: Unauthorized",
-  "generated_at_utc": "2026-12-18T06:30:14.068402+00:00",
+  "generated_at_utc": "2026-12-19T06:07:40.048748+00:00",
   "quote_eligible_count": 0,
   "replay_eligibility": "strictly_after_capture_date",
   "replay_ready": false,
