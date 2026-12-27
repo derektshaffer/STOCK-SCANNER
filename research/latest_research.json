@@ -1,282 +1,246 @@
 {
-  "generated_at": "2026-12-20T17:34:52.024613+00:00",
+  "generated_at": "2026-12-27T18:19:00.567284+00:00",
   "model": "gpt-5.6-luna",
-  "response_id": "resp_0c2cbe300c0b66fe016b2811bce5d887d2a388813b28c720c0",
+  "response_id": "resp_0417d6f592b446ca016b31569584a087d094cc222cc4020e52",
   "status": "ok",
   "response_status": "completed",
   "incomplete_reason": null,
   "guardrail": "Research is hypothesis generation only. No item in this file is allowed to change live predictions until separately validated.",
-  "research_summary": "Evidence supports testing continuation versus reversal as conditional processes: news, turnover, liquidity, time of day, volume, spreads, and prior price location matter. Intraday continuation is documented, but transaction costs and microstructure noise are especially important in small-cap stocks. Sequence discovery should be strictly walk-forward and chronologically separated from outcome testing.",
+  "research_summary": "Evidence supports conditional intraday momentum and reversal: continuation is stronger when information-driven flow, aligned volume, and liquidity support are present, while exhaustion risk rises with illiquidity, spread widening, failed level reclaims, and declining response to repeated buying. Motif discovery and strict chronological validation may reveal unnamed structures, but multiple testing and regime instability are major risks.",
   "hypotheses": [
     {
-      "title": "Bounce-size decay predicts failure",
-      "claim": "After an impulse and pullback, the second and third bounce produce progressively smaller normalized advances; a weak late bounce predicts a higher probability of a 5% or 10% decline before a new high.",
-      "why_it_might_matter": "Repeated tests of supply may exhaust demand while failed reclaims expose overhead liquidity.",
+      "title": "Impulse quality predicts pullback continuation",
+      "claim": "After a large intraday impulse, a pullback with contracting volume, limited retracement, stable or improving VWAP position, and a higher low is more likely to produce a new high than a pullback with expanding sell volume and VWAP loss.",
+      "why_it_might_matter": "Separates orderly information absorption from distribution and liquidity-driven reversal.",
       "features_to_test": [
-        "bounce count",
-        "bounce return relative to prior bounce",
-        "time between bounces",
-        "reclaim distance from VWAP or impulse high",
-        "volume on each bounce"
+        "Impulse return and range",
+        "Pullback retracement ratio",
+        "Relative volume by bar",
+        "VWAP distance and reclaim status",
+        "Higher-low indicator",
+        "Spread and quote depth"
       ],
-      "target_outcome": "Probability and time-to-first 5% or 10% decline, plus probability of a new high within 30, 60, and 120 minutes.",
+      "target_outcome": "New high of at least 2% above the impulse high within 30 minutes, plus maximum adverse excursion.",
       "conditioning_variables": [
-        "float",
-        "price",
-        "relative volume",
-        "spread",
-        "catalyst type",
-        "market cap",
-        "time of day"
+        "Catalyst type",
+        "Float",
+        "Price",
+        "Market cap",
+        "Time of day",
+        "Pre-event volatility"
       ],
-      "expected_direction": "Smaller later bounces, declining volume, and failed reclaims should predict faster and more severe downside.",
-      "recommended_test": "Define impulse-pullback events without future data; run stratified event studies and rolling out-of-sample hazard models.",
-      "minimum_evidence_to_promote": "Monotonic outcome gradient across bounce-decay buckets, stable across at least three chronological test periods, with net-of-spread effect and confidence intervals excluding zero.",
-      "failure_or_rejection_criteria": "No monotonic gradient, instability across eras, or disappearance after spread, slippage, and catalyst controls.",
-      "source_quality": "MEDIUM",
-      "confidence": "MEDIUM",
-      "candidate_id": "2026-12-20-H01",
-      "status": "RESEARCH_CANDIDATE",
-      "production_weight": 0,
-      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
-    },
-    {
-      "title": "VWAP and volume-state continuation",
-      "claim": "A pullback that holds VWAP while selling volume contracts and subsequent buying volume expands has a higher probability of true new-high continuation than a bounce occurring below VWAP or on declining participation.",
-      "why_it_might_matter": "VWAP location and volume imbalance may distinguish absorption and renewed demand from temporary short covering.",
-      "features_to_test": [
-        "distance to session VWAP",
-        "signed volume imbalance",
-        "volume relative to time-of-day baseline",
-        "volume contraction during pullback",
-        "volume expansion during reclaim",
-        "quote spread"
-      ],
-      "target_outcome": "New high within 30 or 60 minutes and maximum favorable excursion before a 3% adverse move.",
-      "conditioning_variables": [
-        "impulse size",
-        "float turnover",
-        "catalyst presence",
-        "price level",
-        "market regime",
-        "opening versus midday versus closing hour"
-      ],
-      "expected_direction": "VWAP holds plus contracting pullback volume and expanding reclaim volume should improve continuation odds.",
-      "recommended_test": "Use event-time normalization, cross-sectional bucketing, and walk-forward logistic or survival models with transaction-cost adjustments.",
-      "minimum_evidence_to_promote": "Out-of-sample AUC or calibration improvement over price-only features, with economically meaningful lift in the top and bottom probability deciles.",
-      "failure_or_rejection_criteria": "Feature effect vanishes when using midpoint prices, controlling for relative volume, or excluding the first and last minutes.",
+      "expected_direction": "Continuation probability rises with shallow retracement, volume contraction, higher lows, VWAP support, and narrow spreads.",
+      "recommended_test": "Chronological event study with symbol-day clustering, quote-aware returns, and separate discovery and holdout periods.",
+      "minimum_evidence_to_promote": "Stable monotonic relationship across at least three unseen time blocks with net-of-spread effect and economically meaningful calibration improvement.",
+      "failure_or_rejection_criteria": "Effect disappears after spread/slippage controls, is confined to one regime, or lacks monotonicity across retracement and volume bins.",
       "source_quality": "HIGH",
       "confidence": "MEDIUM",
-      "candidate_id": "2026-12-20-H02",
+      "candidate_id": "2026-12-27-H01",
       "status": "RESEARCH_CANDIDATE",
       "production_weight": 0,
       "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
     },
     {
-      "title": "Failed reclaim and lower-high asymmetry",
-      "claim": "A lower high followed by a failed reclaim of the prior bounce high predicts more downside than a comparable higher-low setup predicts upside, especially when the failure occurs below VWAP.",
-      "why_it_might_matter": "The asymmetry may reflect trapped breakout buyers, resting supply, and forced exits after failed continuation.",
+      "title": "Bounce-size decay predicts third-bounce failure",
+      "claim": "For repeated intraday bounces from a local support or VWAP region, declining bounce amplitudes and weaker volume response materially increase the probability of a failed late bounce followed by a 5% or 10% decline.",
+      "why_it_might_matter": "Tests whether repeated tests exhaust demand rather than create reliable continuation.",
       "features_to_test": [
-        "swing-high and swing-low slopes",
-        "reclaim failure distance",
-        "time spent near resistance",
-        "VWAP side",
-        "order-flow imbalance",
-        "spread widening after failure"
-      ],
-      "target_outcome": "Forward 5% and 10% drawdown probability, time-to-low, and probability of reclaiming the failed level.",
-      "conditioning_variables": [
-        "bounce number",
-        "relative volume",
-        "float",
-        "short-interest proxy",
-        "catalyst novelty",
-        "time of day"
-      ],
-      "expected_direction": "Lower highs and failed reclaims should increase downside hazard; higher lows with successful reclaims should reduce it.",
-      "recommended_test": "Pre-register swing definitions, use competing-risk survival analysis for new highs versus drawdowns, and validate by calendar blocks.",
-      "minimum_evidence_to_promote": "Consistent hazard-ratio separation across liquidity and price strata, surviving controls for impulse magnitude and spread.",
-      "failure_or_rejection_criteria": "Results depend on arbitrary swing parameters, disappear under alternate bar sizes, or are explained by bid-ask bounce.",
-      "source_quality": "MEDIUM",
-      "confidence": "MEDIUM",
-      "candidate_id": "2026-12-20-H03",
-      "status": "RESEARCH_CANDIDATE",
-      "production_weight": 0,
-      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
-    },
-    {
-      "title": "Catalyst, turnover, and microstructure regime",
-      "claim": "News-driven high-turnover moves are more likely to continue than comparable non-news moves, while low-turnover, wide-spread moves are more prone to short-horizon reversal and adverse execution.",
-      "why_it_might_matter": "Turnover can proxy both information arrival and liquidity; the direction of its effect may differ by catalyst and spread regime.",
-      "features_to_test": [
-        "catalyst indicator and age",
-        "turnover relative to float",
-        "dollar volume",
-        "effective spread",
-        "quoted depth",
-        "price impact per dollar",
-        "relative volume"
-      ],
-      "target_outcome": "Forward 30-minute return sign, continuation to a new high, reversal magnitude, and realized implementation shortfall.",
-      "conditioning_variables": [
-        "float",
-        "market cap",
-        "price",
-        "catalyst category",
-        "gap size",
-        "market volatility",
-        "time of day"
-      ],
-      "expected_direction": "High-turnover, tighter-spread, catalyst-confirmed events should show more continuation; low-turnover wide-spread events should show more reversal and worse fills.",
-      "recommended_test": "Matched event study plus hierarchical out-of-sample model with issuer and date controls; report gross and spread-adjusted outcomes.",
-      "minimum_evidence_to_promote": "Effect remains after matching on impulse size and volatility and produces stable conditional calibration across catalyst categories.",
-      "failure_or_rejection_criteria": "Turnover only proxies price movement, catalyst labels are unreliable, or results disappear after realistic execution costs.",
-      "source_quality": "HIGH",
-      "confidence": "HIGH",
-      "candidate_id": "2026-12-20-H04",
-      "status": "RESEARCH_CANDIDATE",
-      "production_weight": 0,
-      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
-    },
-    {
-      "title": "Time-of-day continuation and exhaustion",
-      "claim": "Continuation and failure probabilities vary systematically by intraday interval; late-day volume expansion may extend strong information-driven moves but accelerate exhaustion after weak bounces.",
-      "why_it_might_matter": "Trading activity, information processing, and liquidity follow strong intraday patterns, making the same structure time-dependent.",
-      "features_to_test": [
-        "minute-of-day",
-        "time since impulse",
-        "relative volume by minute",
-        "late-day volume acceleration",
+        "Bounce count",
+        "Bounce amplitude normalized by ATR",
+        "Time between bounces",
+        "Volume response ratio",
+        "Lower-high and higher-low geometry",
         "VWAP slope",
-        "spread and depth changes"
+        "Order-book imbalance"
       ],
-      "target_outcome": "Forward 15-, 30-, and 60-minute returns; new-high probability; 5% drawdown probability; time-to-failure.",
+      "target_outcome": "Probability and time-to-first 5% and 10% fall from the late-bounce high within 1, 2, and 4 hours.",
       "conditioning_variables": [
-        "catalyst status",
-        "bounce count",
-        "market volatility",
-        "float turnover",
-        "opening gap",
-        "day-of-week"
+        "Float turnover",
+        "Spread",
+        "Catalyst strength",
+        "Session time",
+        "Prior impulse size",
+        "Market regime"
       ],
-      "expected_direction": "Strong early and late participation should favor continuation when price structure is intact, but late weak bounces should have elevated failure hazard.",
-      "recommended_test": "Time-of-day normalized event study with separate morning, midday, and closing-hour models and rolling calendar validation.",
-      "minimum_evidence_to_promote": "Stable time-specific effects across years and venues, with incremental predictive value over price and volume features.",
-      "failure_or_rejection_criteria": "Effect is entirely explained by bar-volume normalization, calendar artifacts, or transaction costs.",
-      "source_quality": "HIGH",
-      "confidence": "HIGH",
-      "candidate_id": "2026-12-20-H05",
+      "expected_direction": "Failure risk increases and time-to-failure decreases as bounce size, volume response, and VWAP support decay.",
+      "recommended_test": "Sequence-defined survival analysis with competing outcomes for new high, 5% loss, and 10% loss; use purged date-based validation.",
+      "minimum_evidence_to_promote": "Consistent hazard-ratio direction and useful discrimination in later dates, with confidence intervals excluding trivial effect sizes.",
+      "failure_or_rejection_criteria": "No incremental value over return, ATR, and time-of-day baselines, or results depend on arbitrary support definitions.",
+      "source_quality": "MEDIUM",
+      "confidence": "MEDIUM",
+      "candidate_id": "2026-12-27-H02",
       "status": "RESEARCH_CANDIDATE",
       "production_weight": 0,
       "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
     },
     {
-      "title": "Unsupervised motif and regime discovery",
-      "claim": "Chronologically discovered recurring price-volume-spread motifs or change-point regimes can identify stable forward-outcome differences not captured by named setups.",
-      "why_it_might_matter": "Unknown structures may combine impulse shape, pullback geometry, volume, VWAP, spreads, and multi-session acceptance more effectively than hand-designed rules.",
+      "title": "Failed reclaim and failed breakout asymmetry",
+      "claim": "A failed reclaim of VWAP, a prior high, or a round-number level followed by lower highs predicts sharper downside than a simple pullback, especially when spreads widen and aggressive volume fails to move price upward.",
+      "why_it_might_matter": "Combines price rejection with order-flow inefficiency and potential trapped late buyers.",
       "features_to_test": [
-        "normalized multiscale returns",
-        "drawdown and recovery path",
-        "volume and turnover path",
-        "VWAP-relative path",
-        "spread and imbalance path",
-        "overnight-to-intraday transitions",
-        "change-point locations"
+        "Reclaim excursion and rejection magnitude",
+        "Number of failed breakout attempts",
+        "High-to-close distance",
+        "Trade-sign imbalance",
+        "Volume-at-price near the level",
+        "Spread widening",
+        "Quote replenishment"
       ],
-      "target_outcome": "Forward return distribution, new-high probability, 5% and 10% drawdown probability, and time-to-failure over multiple horizons.",
+      "target_outcome": "Forward 15-, 30-, and 60-minute return; probability of 5% drawdown; time-to-low.",
       "conditioning_variables": [
-        "price",
-        "float",
-        "catalyst",
-        "market regime",
-        "session number",
-        "liquidity regime"
+        "Level type",
+        "Price bucket",
+        "Float",
+        "Relative volume",
+        "Catalyst/news polarity",
+        "Time of day"
       ],
-      "expected_direction": "Some discovered motifs or regimes should show persistent, economically distinct forward distributions, including step-plateau-reacceleration patterns.",
-      "recommended_test": "Fit motifs, clusters, shapelets, or hidden states only on an earlier discovery window; freeze representations and labels; test outcomes only on later unseen dates using nested walk-forward validation and purged embargoes.",
-      "minimum_evidence_to_promote": "A motif or regime retains statistically significant and economically meaningful outcome separation in multiple untouched future windows, beats simple baselines, and survives stability, permutation, and cost tests.",
-      "failure_or_rejection_criteria": "Clusters are unstable, discovered labels drift materially, performance collapses out of sample, or discovery and validation windows overlap through feature tuning.",
+      "expected_direction": "More failed attempts, greater rejection, weaker signed-volume efficiency, and wider spreads predict lower returns and faster drawdowns.",
+      "recommended_test": "Matched event study comparing failed reclaims with successful reclaims and ordinary pullbacks; include transaction-cost and quote-staleness filters.",
+      "minimum_evidence_to_promote": "Out-of-sample improvement over failure-count and momentum-only baselines across multiple level types and liquidity strata.",
+      "failure_or_rejection_criteria": "Signal vanishes when using executable bid/ask prices or is explained entirely by contemporaneous market beta.",
       "source_quality": "HIGH",
       "confidence": "MEDIUM",
-      "candidate_id": "2026-12-20-H06",
+      "candidate_id": "2026-12-27-H03",
+      "status": "RESEARCH_CANDIDATE",
+      "production_weight": 0,
+      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
+    },
+    {
+      "title": "Climax-to-contraction time-of-day effect",
+      "claim": "A volume-climax impulse followed by rapid volume contraction has different continuation odds by time of day: opening and closing-hour impulses are more likely to continue when VWAP and market direction agree, while midday climaxes are more prone to exhaustion.",
+      "why_it_might_matter": "Intraday momentum and liquidity patterns vary substantially across the session, and closing flow can amplify existing direction.",
+      "features_to_test": [
+        "Relative volume percentile",
+        "Bar-level volume shock",
+        "Time since open",
+        "Time to close",
+        "VWAP alignment",
+        "Opening-range and closing-range position",
+        "Market and sector return alignment"
+      ],
+      "target_outcome": "Forward 15- and 30-minute continuation return, new-high probability, and reversal probability.",
+      "conditioning_variables": [
+        "Catalyst presence",
+        "Float",
+        "Price",
+        "Spread",
+        "Market volatility",
+        "Day of week"
+      ],
+      "expected_direction": "Aligned opening or closing impulses show stronger continuation; midday climax-contraction sequences show greater reversal risk.",
+      "recommended_test": "Time-of-day-stratified event study with rolling intraday volume normalization and separate calendar-period holdouts.",
+      "minimum_evidence_to_promote": "Effect remains after controlling for impulse magnitude, spread, volatility, and market return, with stable performance across years.",
+      "failure_or_rejection_criteria": "No interaction with time of day, or apparent effect is caused by unadjusted volume seasonality or closing-auction contamination.",
+      "source_quality": "HIGH",
+      "confidence": "MEDIUM",
+      "candidate_id": "2026-12-27-H04",
+      "status": "RESEARCH_CANDIDATE",
+      "production_weight": 0,
+      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
+    },
+    {
+      "title": "Step-plateau-reacceleration structure",
+      "claim": "Across multiple sessions, a sharp step-up followed by price acceptance in a narrow range and renewed relative-volume expansion predicts a higher probability of multi-session reacceleration than an equivalent one-day spike without acceptance.",
+      "why_it_might_matter": "Distinguishes sustained repricing and information assimilation from transient attention shocks.",
+      "features_to_test": [
+        "Session gap and return",
+        "Plateau range compression",
+        "Closes within plateau range",
+        "VWAP and anchored-VWAP retention",
+        "Volume decay during plateau",
+        "Breakout volume expansion",
+        "Overnight gap behavior"
+      ],
+      "target_outcome": "Probability of a new 20-day high or 5%/10% advance over the next 1 to 5 sessions, adjusted for gap risk.",
+      "conditioning_variables": [
+        "Catalyst persistence",
+        "Float turnover",
+        "Market cap",
+        "Price",
+        "Short interest proxy",
+        "Sector strength"
+      ],
+      "expected_direction": "Higher acceptance quality, compression, and renewed volume expansion predict stronger continuation; failed plateau support predicts reversal.",
+      "recommended_test": "Multi-session event study with features frozen at each close, walk-forward thresholds, and symbol-level clustering.",
+      "minimum_evidence_to_promote": "Positive out-of-sample lift over gap, momentum, and volume baselines across distinct catalyst cohorts and calendar periods.",
+      "failure_or_rejection_criteria": "Performance relies on hindsight-defined plateaus, disappears after excluding illiquid names, or fails across catalyst categories.",
+      "source_quality": "MEDIUM",
+      "confidence": "MEDIUM",
+      "candidate_id": "2026-12-27-H05",
+      "status": "RESEARCH_CANDIDATE",
+      "production_weight": 0,
+      "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
+    },
+    {
+      "title": "Leakage-safe unnamed motif discovery",
+      "claim": "Unsupervised motifs or state transitions learned only from an earlier historical block can identify recurring price-volume-microstructure sequences with stable forward outcome differences on later unseen dates.",
+      "why_it_might_matter": "Allows discovery of useful structures without prespecifying setups such as flags, wedges, or bounce labels.",
+      "features_to_test": [
+        "Normalized multivariate bar windows",
+        "Returns and range",
+        "Relative volume",
+        "VWAP distance",
+        "Spread and imbalance",
+        "Trade intensity",
+        "Change-point indicators",
+        "Time-of-day encoding"
+      ],
+      "target_outcome": "Forward 15-, 30-, and 60-minute returns, new-high probability, 5% drawdown probability, and time-to-failure.",
+      "conditioning_variables": [
+        "Motif duration",
+        "Price normalization method",
+        "Liquidity regime",
+        "Catalyst status",
+        "Session segment",
+        "Market regime"
+      ],
+      "expected_direction": "Some clusters or state paths should show persistent, economically distinct outcome distributions, but direction must be discovered rather than assumed.",
+      "recommended_test": "Train motifs, clusters, shapelets, or hidden-state models on an initial block; freeze representations; evaluate on later rolling blocks with purging, embargoes, nested selection, and multiple-testing correction.",
+      "minimum_evidence_to_promote": "Motif remains distinct in at least three sequential holdouts, survives pre-registered robustness checks, and beats a simple feature baseline after costs.",
+      "failure_or_rejection_criteria": "Cluster labels drift immediately, performance exists only in discovery data, or significance disappears after accounting for the number of motifs and tested horizons.",
+      "source_quality": "HIGH",
+      "confidence": "LOW",
+      "candidate_id": "2026-12-27-H06",
       "status": "RESEARCH_CANDIDATE",
       "production_weight": 0,
       "promotion_gate": "Must be implemented as a leakage-safe historical experiment and pass out-of-sample / walk-forward validation before use."
     }
   ],
   "important_caveats": [
-    "Small-cap data require survivorship-bias-free symbols, delisting handling, split and halt adjustments, and realistic quote/trade sequencing.",
-    "Use midpoint or quote-based returns where possible to separate economic movement from bid-ask bounce.",
-    "Catalyst timestamps, float, shares outstanding, and short-interest data may have reporting delays; enforce point-in-time availability.",
-    "Normalize volume and volatility by minute of day and stock-specific history.",
-    "Report conditional distributions, calibration, drawdowns, time-to-event, and costs rather than only average returns.",
-    "Avoid selecting thresholds after viewing the final test period; reserve a final untouched audit period."
+    "Low-priced and low-float stocks can have wide spreads, discontinuous quotes, price impact, halts, and manipulation-related distortions; executable bid/ask data and realistic slippage are essential.",
+    "Catalyst labels must use only information timestamped before the prediction interval; revised headlines, later filings, and survivorship-biased symbol lists can create leakage.",
+    "Bounce, reclaim, support, and plateau definitions should be parameterized before evaluation or selected only inside training folds.",
+    "Use split-adjusted prices, delisting outcomes, halts, borrow constraints where relevant, and corporate-action-aware float data.",
+    "Statistical significance is insufficient: multiple motif, feature, horizon, and subgroup searches require correction and an untouched chronological test set.",
+    "Results may decay as market structure, tick sizes, retail participation, routing, and news-distribution technology change."
   ],
   "research_gaps": [
-    "How stable are second- and third-bounce failure hazards across catalyst categories and market regimes?",
-    "Can multi-session acceptance be distinguished from temporary gap support using point-in-time volume-at-price and overnight data?",
-    "Do motif representations transfer across price, float, and liquidity strata, or must they be learned separately?",
-    "Which quote-depth and order-imbalance measures remain predictive after latency, queue position, and hidden-liquidity effects?",
-    "How much apparent continuation is attributable to halts, trade-throughs, and delayed news dissemination?"
+    "Intraday evidence specifically for U.S. low-float catalyst stocks with quote-level execution costs.",
+    "Reliable public proxies for hidden liquidity, retail order flow, and short-sale pressure at sub-minute horizons.",
+    "How repeated-bounce failure severity changes after halts, offerings, reverse splits, or dilution announcements.",
+    "Whether anchored VWAP from catalyst time improves generalization over ordinary session VWAP.",
+    "Regime-adaptive motif representations that remain stable across changing volatility, tick-size, and liquidity environments.",
+    "Calibration methods for rare 5% and 10% downside events and competing-risk time-to-failure models."
   ],
   "sources": [
     {
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3726569",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3174484",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://www.bauer.uh.edu/departments/finance/documents/Heston_Korajczyk_Sadka_paper_UH.pdf#page=1",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID1616184_code31361.pdf?abstractid=1509466&mirid=1",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://www.mdpi.com/1911-8074/15/11/523",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2905713",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4122300_code142290.pdf?abstractid=4122300&mirid=1",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://academic.oup.com/rfs/article-abstract/39/10/3378/8626980",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://www.sciencedirect.com/science/article/pii/S0304405X18301351/pdfft?md5=24e39da0c1d0b3d0e07c0b4bfdf819cb&pid=1-s2.0-S0304405X18301351-main.pdf",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://www.sciencedirect.com/science/article/pii/S0148296399000235",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://econ.au.dk/fileadmin/site_files/filer_oekonomi/subsites/creates/Seminar_Papers/2008/heston.pdf#page=13",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://www3.nd.edu/~zda/IntraOption.pdf#page=17",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://sentometrics.com/papers/WP1.pdf#page=2",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://jplinvest.dk/wp-content/uploads/2020/12/Intraday-momentum-The-first-half-hour-return-predicts-the-last-half-hour-return.pdf#page=11",
-      "title": null,
-      "type": "url"
-    },
-    {
-      "url": "https://users.nber.org/~confer/2003/mmf03/kang.pdf#page=2",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=2552752&mirid=1&type=2",
       "title": null,
       "type": "url"
     },
@@ -286,37 +250,137 @@
       "type": "url"
     },
     {
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1042443114000274",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3760365&mirid=1&type=2",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1540-6261.2010.01573.x",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4179413",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5198784.pdf?abstractid=5198784&mirid=1",
+      "url": "https://www.nber.org/papers/w21329",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://studylib.net/doc/27986526/f360fb42-445c-433b-8d78-0059bcf604ca",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4122300_code142290.pdf?abstractid=4122300&mirid=1",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7597190/",
+      "url": "https://arxiv.org/abs/1809.01819",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://arxiv.org/abs/1005.3535",
+      "url": "https://www.nber.org/digest/202205/using-machine-learning-predict-mutual-fund-performance",
       "title": null,
       "type": "url"
     },
     {
-      "url": "https://arxiv.org/abs/cond-mat/0406696",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5156605.pdf?abstractid=5156605",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.nber.org/papers/w11468",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://arxiv.org/abs/1503.03238",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/low-priced-stocks-can-spell-big-problems",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/nothing-micro-about-microcap-fraud-investing-low-priced-stocks",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/understanding-market-liquidity-and-your-investments",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.finra.org/sites/default/files/NoticeDocument/p123431.pdf#page=1",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/basics-selecting-investments",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/avoiding-pump-and-dump-scams",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1004488",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=298092",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5327984.pdf?abstractid=5327984&mirid=1&type=2",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4718961",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=314880",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://syndication.finra.org/content/market-volatility-check-your-emotions-door-0",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3726569_code42242.pdf?abstractid=3369648&mirid=1&type=2",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.sec.gov/files/less_liquid_eqs_data_summary.pdf#page=1",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.sec.gov/comments/SR-NASDAQ-2026-004/srnasdaq2026004-798379-2414846.pdf#page=3",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.finra.org/sites/default/files/Investors_Guide_to_Securities_Industry_Disputes_0.pdf#page=11",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://www.sec.gov/files/spotlight/investor-advisory-committee-2012/investment-adviser-decimilization-recommendation.pdf#page=3",
+      "title": null,
+      "type": "url"
+    },
+    {
+      "url": "https://data-portal.finra.org/fda_documents/2024080158101%20Blue%20Ocean%20ATS%20CRD%20306512%20AWC%20vrp.pdf#page=3",
       "title": null,
       "type": "url"
     }
