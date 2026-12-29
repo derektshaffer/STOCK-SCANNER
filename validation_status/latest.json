@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T08:16:07.918616+00:00",
+  "generated_at_utc": "2026-12-29T08:30:53.834357+00:00",
   "production_claim": "Rules-based Scanner/Analyzer decision support remains usable. Predictive ML and Swing/Longer-Term probability claims remain gated until their independent evidence requirements pass.",
   "schema_version": 1,
   "sections": {
@@ -152,7 +152,7 @@
         "artifact_report_count": 12,
         "historical_replay_samples": 11887,
         "live_samples": 89,
-        "local_report_count": 86,
+        "local_report_count": 87,
         "observation_source_counts": {
           "historical_replay": 11887,
           "live_scan": 89
@@ -236,7 +236,7 @@
         },
         "observations_loaded": 16564,
         "production_influence": false,
-        "report_count": 84,
+        "report_count": 85,
         "target_description": ">= +3% within 60m before -3% failure stop"
       },
       "symbols": 1110,
