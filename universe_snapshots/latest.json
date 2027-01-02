@@ -6043,9 +6043,9 @@
     "ZYN"
   ],
   "broad_symbol_sha256": "cecb2d395533519b8a21ca595bc35cb0be41f4cc1b9f83529f3d2047cad2c230",
-  "captured_date_et": "2027-01-01",
+  "captured_date_et": "2027-01-02",
   "error": "HTTP Error 401: Unauthorized",
-  "generated_at_utc": "2027-01-01T08:08:38.277656+00:00",
+  "generated_at_utc": "2027-01-02T07:41:08.628815+00:00",
   "quote_eligible_count": 0,
   "replay_eligibility": "strictly_after_capture_date",
   "replay_ready": false,
